@@ -75,6 +75,9 @@ for file in "$ROOT_DIR"/apps/vicinae/themes/*.toml(N); do
   copy_path "$file" "$HOME/.local/share/vicinae/themes/${file:t}"
 done
 
+# Tinycast settings
+copy_path "$ROOT_DIR/apps/tinycast/settings.json" "$HOME/.config/tinycast/settings.json"
+
 # btop themes (wrapper in aliases.zsh picks light/dark from system)
 for file in "$ROOT_DIR"/apps/btop/themes/*.theme(N); do
   copy_path "$file" "$HOME/.config/btop/themes/${file:t}"

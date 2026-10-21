@@ -1,42 +1,148 @@
-# tap "homebrew/cask"
-
-brew "git"
-brew "nvm"
-brew "tree"
-brew "deno"
+tap "abue-ammar/tinycast", trusted: true
+tap "amitrajput-dev/tap", "https://github.com/AmitRajput-Dev/homebrew-tap", trusted: true
+tap "ddev/ddev", trusted: true
+tap "driceroland/tap"
+tap "oven-sh/bun", trusted: true
+tap "supercmdlabs/supercmd", trusted: true
+tap "theboredteam/boring-notch", "https://github.com/TheBoredTeam/homebrew-boring-notch", trusted: true
+# Toolchain of the web
 brew "biome"
-brew "docker"
-brew "neovim"
-brew "zoxide"
-brew "starship"
+# Secure and free password manager for all of your devices
 brew "bitwarden-cli"
-brew "ddev/ddev/ddev"
-brew "oven-sh/bun/bun"
-brew "curl"
-brew "htop"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
+# Modern, C++-native, test framework
+brew "catch2"
+# Object-file caching compiler wrapper
+brew "ccache"
+# Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript
+brew "clang-format"
+# Cloudflare Tunnel client (formerly Argo Tunnel)
+brew "cloudflared"
+# Cross-platform make
+brew "cmake"
+# Get a file from an HTTP, HTTPS or FTP server
+brew "curl"
+# Secure runtime for JavaScript and TypeScript
+brew "deno"
+# Pack, ship and run any application as a lightweight container
+brew "docker"
+# Utility to bundle libraries into executables for macOS
+brew "dylibbundler"
+# Extra modules and scripts for CMake
+brew "extra-cmake-modules"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Command-line fuzzy finder written in Go
 brew "fzf"
+# Replace zsh completion selection menu with fzf
 brew "fzf-tab"
-brew "zsh-syntax-highlighting"
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
+brew "git"
+# Open-source GitLab command-line tool
+brew "glab"
+# Improved top (interactive process viewer)
+brew "htop"
+# Library for Qalculate! program
+brew "libqalculate"
+# Next-gen compiler infrastructure
+brew "llvm"
+# Simple tool to make locally trusted development certificates
+brew "mkcert"
+# Deep clean and optimize your Mac
+brew "mole"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Small build system for use with gyp or CMake
+brew "ninja"
+# Manage multiple Node.js versions
+brew "nvm"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
+# Unofficial Bitwarden CLI client
+brew "rbw"
+# Cross-shell prompt for astronauts
+brew "starship"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
+# Utilities to create and convert Web Open Font File (WOFF) files
+brew "woff2"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
-
-# cask "iterm2"
-cask "ghostty"
-cask "raycast"
-cask "monitorcontrol"
-cask "orbstack"
-cask "rectangle"
-cask "bitwarden"
-cask "gimp"
-cask "figma"
-cask "spotify"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# DDEV
+brew "ddev/ddev/ddev"
+# Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
+brew "oven-sh/bun/bun"
+# Chromium based browser
 cask "arc"
-cask "firefox"
+# Desktop password and login vault
+cask "bitwarden"
+# Not so boring notch That Rocks
+cask "theboredteam/boring-notch/boring-notch"
+# Anthropic's official Claude AI desktop app
+cask "claude"
+# Terminal-based AI coding assistant
+cask "claude-code"
+# Free app that makes your Internet safer
 cask "cloudflare-warp"
-cask "zed"
+# Open-source web browser
+cask "crest-browser"
+# Write, edit, and chat about your code with AI
+cask "cursor"
+# Command-line agent for Cursor
+cask "cursor-cli"
+# Voice and text chat software
 cask "discord"
-cask "whatsapp"
-cask "antigravity"
+# Create dynamic wallpapers
+cask "equinox"
+# Collaborative team software
+cask "figma"
+# Web browser
+cask "firefox"
 cask "font-fira-code-nerd-font"
-# cask "font-geist-mono-nerd-font"
-# cask "font-hack-nerd-font"
+cask "font-geist-mono-nerd-font"
+cask "font-hack-nerd-font"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Web browser
+cask "google-chrome"
+# Apple tool to create multi-platform icons
+cask "icon-composer"
+# Meet, chat, call, and collaborate in just one place
+cask "microsoft-teams"
+# Tool to control external monitor brightness & volume
+cask "monitorcontrol"
+# AI coding agent desktop client
+cask "opencode-desktop"
+# Replacement for Docker Desktop
+cask "orbstack"
+# Move and resize windows using keyboard shortcuts or snap areas
+cask "rectangle"
+# Browser with nothing in the way
+cask "driceroland/tap/search", trusted: true
+# Team communication and collaboration software
+cask "slack"
+# Music streaming service
+cask "spotify"
+# Web browser
+cask "thebrowsercompany-dia"
+# Tiny, fully native launcher, hotkeys, and clipboard history
+cask "abue-ammar/tinycast/tinycast"
+# Application launcher and command palette
+cask "vicinae"
+# Native desktop client for WhatsApp
+cask "whatsapp"
+# Video communication and virtual meeting platform
+cask "zoom"
+vscode "anysphere.remote-containers"
+vscode "anysphere.remote-ssh"
+vscode "bmewburn.vscode-intelephense-client"
+vscode "xdebug.php-debug"

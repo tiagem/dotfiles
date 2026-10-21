@@ -14,6 +14,7 @@ This repository contains the configuration files, installation scripts, and appl
   - `starship/` - Starship prompt configuration (`starship.toml`).
   - Terminal & Editor Configs - `ghostty`, `iterm`, `zed`, `cursor` (also copied into VS Code).
   - `vicinae/` - Vicinae settings and launcher themes (`tiage-dark` / `tiage-light`).
+  - `tinycast/` - Tinycast launcher settings.
   - `btop/` - btop tiage light/dark themes (auto-picked from system appearance).
   - Tools - `rectangle` window manager configuration.
 - `scripts/` - Individual script files (e.g., `homebrew.zsh` for setting up brew and running the bundle, `link.zsh` for copying configs into place).
@@ -51,6 +52,7 @@ Existing files at a destination are moved to `*.bak.<timestamp>` before copying.
 | `apps/themes/custom-theme.json` | `~/.config/zed/themes/custom-theme.json` |
 | `apps/vicinae/settings.json` | `~/.config/vicinae/settings.json` |
 | `apps/vicinae/themes/*.toml` | `~/.local/share/vicinae/themes/*.toml` |
+| `apps/tinycast/settings.json` | `~/.config/tinycast/settings.json` |
 | `apps/btop/themes/*.theme` | `~/.config/btop/themes/*.theme` |
 
 Configs are **copied**, not symlinked. Edit files in this repo, then re-run `link.zsh` to push changes out. Rectangle also requires a real file: on launch it imports `RectangleConfig.json` into its defaults, then renames it.
