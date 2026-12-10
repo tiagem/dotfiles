@@ -24,3 +24,4 @@ font-family = FiraCode Nerd Font Mono
 font-style-italic = false
 font-style-bold-italic = false
 auto-update = off
+shell-integration-features = ssh-terminfo,ssh-env

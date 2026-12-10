@@ -1,0 +1,76 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "debugger": {
+    "button": false
+  },
+  "collaboration_panel": {
+    "button": false
+  },
+  "diff_view_style": "split",
+  "auto_update": false,
+  "use_display_p3": true,
+  "buffer_line_height": "standard",
+  "git_panel": {
+    "group_by": "staging",
+    "tree_view": true
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "terminal": {
+    "font_size": 14.0,
+    "font_family": "FiraCode Nerd Font Mono",
+    "cursor_shape": "bar"
+  },
+  "git": {
+    "auto_fetch": {
+      "enabled": true
+    },
+    "date_format": "locale",
+    "inline_blame": {
+      "enabled": true
+    }
+  },
+  "sticky_scroll": {
+    "enabled": false
+  },
+  "mouse_wheel_zoom": false,
+  "minimap": {
+    "show": "never"
+  },
+  "buffer_font_family": "FiraCode Nerd Font Mono",
+  "file_types": {
+    "php": [
+      "*.module"
+    ],
+    "typescriptreact": [
+      "*.ts"
+    ]
+  },
+  "tab_size": 2,
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "base_keymap": "VSCode",
+  "icon_theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha"
+  },
+  "ui_font_size": 15.0,
+  "buffer_font_size": 14.0,
+  "theme": {
+    "mode": "system",
+    "light": "Ayu Light",
+    "dark": "Ayu Dark",
+  },
+}

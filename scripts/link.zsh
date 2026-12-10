@@ -42,6 +42,26 @@ copy_path() {
   echo "(.dotfiles) copied: $src -> $dest"
 }
 
+# Merge repo keys into a JSON file without touching the keys the app owns.
+merge_json() {
+  local src="$1"
+  local dest="$2"
+
+  mkdir -p "${dest:h}"
+  [[ -f "$dest" ]] || echo '{}' > "$dest"
+
+  local merged
+  merged="$(jq -s '.[0] * .[1]' "$dest" "$src")"
+  if [[ "$merged" == "$(jq . "$dest")" ]]; then
+    echo "(.dotfiles) ok: $dest"
+    return 0
+  fi
+
+  cp "$dest" "${dest}.bak.${TIMESTAMP}"
+  print -r -- "$merged" > "$dest"
+  echo "(.dotfiles) merged: $src -> $dest"
+}
+
 echo "(.dotfiles) Copying configs from $ROOT_DIR..."
 
 # Ghostty (directory: config + themes)
@@ -56,24 +76,23 @@ done
 # Starship (matches STARSHIP_CONFIG in .zshrc)
 copy_path "$ROOT_DIR/apps/starship/starship.toml" "$HOME/.config/zsh/starship.toml"
 
-# Cursor (also into VS Code)
-copy_path "$ROOT_DIR/apps/cursor/settings.json" "$HOME/Library/Application Support/Cursor/User/settings.json"
-copy_path "$ROOT_DIR/apps/cursor/settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
-
 # Rectangle — imported on launch, then renamed; must be a real file
 copy_path "$ROOT_DIR/apps/rectangle/RectangleConfig.json" "$HOME/Library/Application Support/Rectangle/RectangleConfig.json"
 
-# iTerm2 Dynamic Profile
-copy_path "$ROOT_DIR/apps/iterm/tiago.json" "$HOME/Library/Application Support/iTerm2/DynamicProfiles/tiago.json"
-
-# Zed theme
-copy_path "$ROOT_DIR/apps/themes/custom-theme.json" "$HOME/.config/zed/themes/custom-theme.json"
-
-# Vicinae settings + themes (themes dest must stay flat)
-copy_path "$ROOT_DIR/apps/vicinae/settings.json" "$HOME/.config/vicinae/settings.json"
-for file in "$ROOT_DIR"/apps/vicinae/themes/*.toml(N); do
-  copy_path "$file" "$HOME/.local/share/vicinae/themes/${file:t}"
+# Zed settings + themes
+copy_path "$ROOT_DIR/apps/zed/settings.json" "$HOME/.config/zed/settings.json"
+for file in "$ROOT_DIR"/apps/zed/themes/*.json(N); do
+  copy_path "$file" "$HOME/.config/zed/themes/${file:t}"
 done
+
+# T3 Code themes and keybindings
+for file in "$ROOT_DIR"/apps/t3/themes/*.json(N); do
+  copy_path "$file" "$HOME/.config/t3/themes/${file:t}"
+done
+copy_path "$ROOT_DIR/apps/t3/keybindings.json" "$HOME/.t3/userdata/keybindings.json"
+
+# T3 Code app preferences (T3 also writes machine state there, so merge instead of copy)
+merge_json "$ROOT_DIR/apps/t3/client-settings.json" "$HOME/.t3/userdata/client-settings.json"
 
 # Tinycast settings
 copy_path "$ROOT_DIR/apps/tinycast/settings.json" "$HOME/.config/tinycast/settings.json"
@@ -81,6 +100,11 @@ copy_path "$ROOT_DIR/apps/tinycast/settings.json" "$HOME/.config/tinycast/settin
 # btop themes (wrapper in aliases.zsh picks light/dark from system)
 for file in "$ROOT_DIR"/apps/btop/themes/*.theme(N); do
   copy_path "$file" "$HOME/.config/btop/themes/${file:t}"
+done
+
+# Claude Code env (the app owns the rest of settings.json, so merge instead of copy)
+for dir in "$HOME/.claude" "$HOME/.claude_personal"; do
+  merge_json "$ROOT_DIR/apps/claude/settings-env.json" "$dir/settings.json"
 done
 
 echo "(.dotfiles) Copying complete!"
