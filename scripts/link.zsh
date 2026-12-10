@@ -79,11 +79,8 @@ copy_path "$ROOT_DIR/apps/starship/starship.toml" "$HOME/.config/zsh/starship.to
 # Rectangle — imported on launch, then renamed; must be a real file
 copy_path "$ROOT_DIR/apps/rectangle/RectangleConfig.json" "$HOME/Library/Application Support/Rectangle/RectangleConfig.json"
 
-# Zed settings + themes
+# Zed settings
 copy_path "$ROOT_DIR/apps/zed/settings.json" "$HOME/.config/zed/settings.json"
-for file in "$ROOT_DIR"/apps/zed/themes/*.json(N); do
-  copy_path "$file" "$HOME/.config/zed/themes/${file:t}"
-done
 
 # T3 Code themes and keybindings
 for file in "$ROOT_DIR"/apps/t3/themes/*.json(N); do

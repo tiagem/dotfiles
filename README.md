@@ -59,7 +59,7 @@ Themes, keybindings and app preferences for T3 Code. Preferences are merged into
 </tr>
 </table>
 
-**Also in the box:** Zed settings and a custom theme, zsh with autosuggestions, syntax highlighting, fzf-tab, zoxide and a lazy-loaded nvm, a `ddev` wrapper that starts OrbStack on demand, Rectangle and Tinycast settings, and Claude Code environment keys.
+**Also in the box:** Zed settings, zsh with autosuggestions, syntax highlighting, fzf-tab, zoxide and a lazy-loaded nvm, a `ddev` wrapper that starts OrbStack on demand, Rectangle and Tinycast settings, and Claude Code environment keys.
 
 ## Get started
 
@@ -91,7 +91,6 @@ Configs are **copied**, not symlinked. Edit them in this repo, then run `link.zs
 | `apps/zsh/*.zsh` | `~/.config/zsh/*.zsh` |
 | `apps/starship/starship.toml` | `~/.config/zsh/starship.toml` |
 | `apps/zed/settings.json` | `~/.config/zed/settings.json` |
-| `apps/zed/themes/*.json` | `~/.config/zed/themes/*.json` |
 | `apps/t3/themes/*.json` | `~/.config/t3/themes/*.json` |
 | `apps/t3/keybindings.json` | `~/.t3/userdata/keybindings.json` |
 | `apps/t3/client-settings.json` | merged into `~/.t3/userdata/client-settings.json` |
@@ -111,6 +110,7 @@ Rectangle needs a real file, not a symlink: on launch it imports `RectangleConfi
 
 - **Brewfile:** run `brew bundle dump --force --file=apps/Brewfile` and review the diff before you commit.
 - **Configs:** copy a changed config from its destination back into `apps/`, using the table above.
+- **README images:** run `python3 docs/generate-images.py` after changing a theme or the Brewfile. It needs Google Chrome.
 - **Ardia** runs on its defaults, so only the app is in the Brewfile. If `~/.config/ardia/config.json` is ever created, add it here.
 
 </details>
