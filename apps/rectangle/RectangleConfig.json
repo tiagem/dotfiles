@@ -250,6 +250,9 @@
     "systemWideMouseDownApps" : {
 
     },
+    "tileColumnsMaxWindows" : {
+      "int" : 5
+    },
     "todo" : {
       "int" : 0
     },
@@ -367,6 +370,10 @@
     },
     "smaller" : {
       "keyCode" : 27,
+      "modifierFlags" : 786432
+    },
+    "tileColumns" : {
+      "keyCode" : 9,
       "modifierFlags" : 786432
     },
     "toggleTodo" : {
