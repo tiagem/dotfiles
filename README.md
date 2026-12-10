@@ -1,59 +1,116 @@
-# Tiage's Dotfiles
+<h1 align="center">🦧 dotfiles</h1>
 
-Personal dotfiles and system configuration files.
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-Apple%20silicon-110d1a?style=flat&logo=apple&logoColor=white" alt="macOS on Apple silicon" />
+  <img src="https://img.shields.io/badge/shell-zsh-3fa266?style=flat&logo=gnubash&logoColor=white" alt="zsh" />
+  <img src="https://img.shields.io/badge/Homebrew-Brewfile-d2943e?style=flat&logo=homebrew&logoColor=white" alt="Homebrew Brewfile" />
+</p>
 
-## Overview
+<h2 align="center">My Mac, one command away.</h2>
 
-This repository contains the configuration files, installation scripts, and application settings necessary to provision and maintain a consistent development environment.
+<p align="center">
+  The apps, terminal, editor and themes I use every day, kept in one repo. Run one script on a new Mac and it installs everything and puts each config in place.
+</p>
 
-### Structure
+<h3 align="center"><a href="#get-started"><ins>Get started</ins></a> &nbsp;·&nbsp; <a href="#whats-inside"><ins>What's inside</ins></a></h3>
 
-- `apps/`
-  - `Brewfile` - Homebrew bundle manifest for packages, casks, and fonts.
-  - `zsh/` - Zsh configuration files (`.zshrc`, aliases, completions, exports, plugins, and a `ddev` wrapper that starts OrbStack on demand).
-  - `starship/` - Starship prompt configuration (`starship.toml`).
-  - Terminal & Editor Configs - `ghostty`, `zed` (settings and themes).
-  - `t3/` - T3 Code themes, keybindings, and app preferences (merged into `client-settings.json`).
-  - `tinycast/` - Tinycast launcher settings.
-  - `claude/` - Claude Code `env` keys, merged into each profile's `settings.json`.
-  - `btop/` - btop tiage light/dark themes (auto-picked from system appearance).
-  - Tools - `rectangle` window manager configuration.
-- `scripts/` - Individual script files (e.g., `homebrew.zsh` for setting up brew and running the bundle, `link.zsh` for copying configs into place).
-- `install.zsh` - The main executable script to bootstrap the system.
+<p align="center">
+  <img src="docs/screenshots/hero.png" alt="Two Ghostty windows in the tiage dark and light themes, one running install.zsh and the other checking the Brewfile" width="960" />
+</p>
 
-## Installation
+## What's inside
 
-### 1. Bootstrap Setup
-Run the main install script. This will make all scripts executable, run the Homebrew setup (installing brew if missing, updating, and installing packages from the `Brewfile`), and copy application configs to their runtime paths.
+<table>
+<tr>
+<td width="45%" valign="middle">
+
+### Every app in one Brewfile
+
+The Homebrew bundle installs the apps I use today, with T3 Code, Zed and Ardia at the center, along with the command-line tools, fonts and taps they need.
+
+</td>
+<td width="55%" align="center">
+  <img src="docs/screenshots/brewfile.png" alt="The Brewfile grouped into code, browsing, Mac, chat and font apps, with T3 Code, Zed and Ardia highlighted, and the list of command-line tools" width="440" />
+</td>
+</tr>
+<tr>
+<td width="45%" valign="middle">
+
+### A terminal that matches the system
+
+Ghostty with Fira Code Nerd Font, ligatures and blur, plus a two-line Starship prompt. The tiage themes switch between light and dark with macOS, and btop uses the same colors.
+
+</td>
+<td width="55%" align="center">
+  <img src="docs/screenshots/palettes.png" alt="The 16 colors of the tiage-dark and tiage-light terminal palettes" width="440" />
+</td>
+</tr>
+<tr>
+<td width="45%" valign="middle">
+
+### T3 Code, set up the way I like it
+
+Themes, keybindings and app preferences for T3 Code. Preferences are merged into T3's own settings file, so the app keeps its per-machine state.
+
+</td>
+<td width="55%" align="center">
+  <img src="docs/screenshots/t3-themes.png" alt="Seven T3 Code themes, with Nyx Plus marked active" width="440" />
+</td>
+</tr>
+</table>
+
+**Also in the box:** Zed settings and a custom theme, zsh with autosuggestions, syntax highlighting, fzf-tab, zoxide and a lazy-loaded nvm, a `ddev` wrapper that starts OrbStack on demand, Rectangle and Tinycast settings, and Claude Code environment keys.
+
+## Get started
 
 ```bash
+git clone https://github.com/tiagem/dotfiles.git
+cd dotfiles
 zsh ./install.zsh
 ```
 
-### 2. Copy configs only
+This installs Homebrew if it is missing, installs everything in the `Brewfile`, and copies each config into place.
 
-To (re)copy configs without running Homebrew:
+To copy the configs again without running Homebrew:
 
 ```bash
 zsh ./scripts/link.zsh
 ```
 
-Existing files at a destination are moved to `*.bak.<timestamp>` before copying. Identical files/dirs are left alone. Old symlinks from previous installs are replaced with real copies.
+Configs are **copied**, not symlinked. Edit them in this repo, then run `link.zsh` again. Before a file is replaced, the old one is moved to `*.bak.<timestamp>`. Files that are already identical are left alone.
+
+<details>
+<summary><b>Where each config goes</b></summary>
+
+<br />
 
 | Repo path | Destination |
-|-----------|-------------|
+| --- | --- |
 | `apps/ghostty/` | `~/.config/ghostty` |
 | `apps/zsh/.zshrc` | `~/.zshrc` |
 | `apps/zsh/*.zsh` | `~/.config/zsh/*.zsh` |
 | `apps/starship/starship.toml` | `~/.config/zsh/starship.toml` |
-| `apps/rectangle/RectangleConfig.json` | `~/Library/Application Support/Rectangle/RectangleConfig.json` |
 | `apps/zed/settings.json` | `~/.config/zed/settings.json` |
 | `apps/zed/themes/*.json` | `~/.config/zed/themes/*.json` |
 | `apps/t3/themes/*.json` | `~/.config/t3/themes/*.json` |
 | `apps/t3/keybindings.json` | `~/.t3/userdata/keybindings.json` |
 | `apps/t3/client-settings.json` | merged into `~/.t3/userdata/client-settings.json` |
+| `apps/rectangle/RectangleConfig.json` | `~/Library/Application Support/Rectangle/RectangleConfig.json` |
 | `apps/tinycast/settings.json` | `~/.config/tinycast/settings.json` |
 | `apps/btop/themes/*.theme` | `~/.config/btop/themes/*.theme` |
 | `apps/claude/settings-env.json` | merged into `~/.claude/settings.json` and `~/.claude_personal/settings.json` |
 
-Configs are **copied**, not symlinked. Edit files in this repo, then re-run `link.zsh` to push changes out. Rectangle also requires a real file: on launch it imports `RectangleConfig.json` into its defaults, then renames it.
+Rectangle needs a real file, not a symlink: on launch it imports `RectangleConfig.json` into its settings and then renames the file.
+
+</details>
+
+<details>
+<summary><b>Keeping it up to date</b></summary>
+
+<br />
+
+- **Brewfile:** run `brew bundle dump --force --file=apps/Brewfile` and review the diff before you commit.
+- **Configs:** copy a changed config from its destination back into `apps/`, using the table above.
+- **Ardia** runs on its defaults, so only the app is in the Brewfile. If `~/.config/ardia/config.json` is ever created, add it here.
+
+</details>
