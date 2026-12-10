@@ -9,5 +9,7 @@ zsh ./scripts/homebrew.zsh
 echo "(.dotfiles) Copying configs..."
 zsh ./scripts/link.zsh
 
+zsh ./scripts/macos.zsh
+
 # Install oh-my-zsh
 # sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"

@@ -12,7 +12,7 @@
   The apps, terminal, editor and themes I use every day, kept in one repo. Run one script on a new Mac and it installs everything and puts each config in place.
 </p>
 
-<h3 align="center"><a href="#get-started"><ins>Get started</ins></a> &nbsp;·&nbsp; <a href="#whats-inside"><ins>What's inside</ins></a></h3>
+<h3 align="center"><a href="#get-started"><ins>Get started</ins></a> &nbsp;·&nbsp; <a href="#set-up-with-an-agent"><ins>Set up with an agent</ins></a> &nbsp;·&nbsp; <a href="#whats-inside"><ins>What's inside</ins></a></h3>
 
 <p align="center">
   <img src="docs/screenshots/hero.png" alt="Two Ghostty windows in the tiage dark and light themes, one running install.zsh and the other checking the Brewfile" width="960" />
@@ -59,7 +59,7 @@ Themes, keybindings and app preferences for T3 Code. Preferences are merged into
 </tr>
 </table>
 
-**Also in the box:** Zed settings, zsh with autosuggestions, syntax highlighting, fzf-tab, zoxide and a lazy-loaded nvm, a `ddev` wrapper that starts OrbStack on demand, Rectangle and Tinycast settings, and Claude Code environment keys.
+**Also in the box:** macOS settings (appearance, keyboard, trackpad, sound, Dock, hot corners, Finder and menu bar) applied with `defaults write`, Zed settings, zsh with autosuggestions, syntax highlighting, fzf-tab, zoxide and a lazy-loaded nvm, a `ddev` wrapper that starts OrbStack on demand, Rectangle and Tinycast settings, and Claude Code environment keys.
 
 ## Get started
 
@@ -69,7 +69,7 @@ cd dotfiles
 zsh ./install.zsh
 ```
 
-This installs Homebrew if it is missing, installs everything in the `Brewfile`, and copies each config into place.
+This installs Homebrew if it is missing, installs everything in the `Brewfile`, copies each config into place, and applies the macOS settings from `scripts/macos.zsh`.
 
 To copy the configs again without running Homebrew:
 
@@ -78,6 +78,14 @@ zsh ./scripts/link.zsh
 ```
 
 Configs are **copied**, not symlinked. Edit them in this repo, then run `link.zsh` again. Before a file is replaced, the old one is moved to `*.bak.<timestamp>`. Files that are already identical are left alone.
+
+## Set up with an agent
+
+Don't want to run the scripts yourself? Paste this into Claude Code, T3 Code, Codex or any coding agent on the new Mac:
+
+> Set up this Mac from https://github.com/tiagem/dotfiles. Follow the instructions in its AGENTS.md.
+
+The agent asks which parts you want (apps, app configs, macOS settings), runs them, and walks you through the steps macOS doesn't let a script do, such as sign-ins, permissions and login items. It never touches your passwords and asks before anything that needs `sudo`. The full instructions are in [AGENTS.md](AGENTS.md).
 
 <details>
 <summary><b>Where each config goes</b></summary>
@@ -109,6 +117,7 @@ Rectangle needs a real file, not a symlink: on launch it imports `RectangleConfi
 <br />
 
 - **Brewfile:** run `brew bundle dump --force --file=apps/Brewfile` and review the diff before you commit.
+- **macOS settings:** read a value with `defaults read <domain> <key>` and update `scripts/macos.zsh`.
 - **Configs:** copy a changed config from its destination back into `apps/`, using the table above.
 - **README images:** run `python3 docs/generate-images.py` after changing a theme or the Brewfile. It needs Google Chrome.
 - **Ardia** runs on its defaults, so only the app is in the Brewfile. If `~/.config/ardia/config.json` is ever created, add it here.
